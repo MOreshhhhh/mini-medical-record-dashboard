@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { mockDb } from "../../../../lib/mock-db";
-import { MedicalFile } from "../../../../types/medical-file";
-import { ApiResponse } from "../../../../types/api";
+import { mockDb } from "../../../lib/mock-db";
+import { MedicalFile } from "../../../types/medical-file";
+import { ApiResponse } from "../../../types/api";
 
 export async function GET() {
   return NextResponse.json<ApiResponse<MedicalFile[]>>({

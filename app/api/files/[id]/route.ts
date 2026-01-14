@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { mockDb } from "../../../../../lib/mock-db";
-import { ApiResponse } from "../../../../../types/api";
+import { mockDb } from "../../../../lib/mock-db";
+import { ApiResponse } from "../../../../types/api";
 
 export async function DELETE(
   _request: Request,

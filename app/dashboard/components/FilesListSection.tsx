@@ -10,13 +10,19 @@ type MedicalFile = {
   uploadedAt: string;
 };
 
-export function FilesListSection() {
+type Props = {
+  refreshKey: number;
+};
+
+export function FilesListSection({ refreshKey }: Props) {
   const [files, setFiles] = useState<MedicalFile[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const fetchFiles = async () => {
     setLoading(true);
+    setError(null);
+
     const response = await fetch("/api/files");
 
     if (!response.ok) {
@@ -32,11 +38,11 @@ export function FilesListSection() {
 
   useEffect(() => {
     fetchFiles();
-  }, []);
+  }, [refreshKey]);
 
   const handleDelete = async (id: string) => {
     const response = await fetch(`/api/files/${id}`, {
-      method: "DELETE",
+      method: "DELETE"
     });
 
     if (!response.ok) {
@@ -83,10 +89,11 @@ export function FilesListSection() {
                 </p>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex gap-3">
                 <a
                   href={file.fileUrl}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm underline"
                 >
                   View

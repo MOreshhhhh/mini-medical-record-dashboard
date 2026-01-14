@@ -10,7 +10,11 @@ type FileType =
   | "mri_scan"
   | "ct_scan";
 
-export function FileUploadSection() {
+type Props = {
+  onUploadSuccess: () => void;
+};
+
+export function FileUploadSection({ onUploadSuccess }: Props) {
   const [fileName, setFileName] = useState("");
   const [fileType, setFileType] = useState<FileType>("lab_report");
   const [loading, setLoading] = useState(false);
@@ -19,6 +23,7 @@ export function FileUploadSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     setLoading(true);
     setError(null);
     setSuccess(false);
@@ -29,8 +34,8 @@ export function FileUploadSection() {
       body: JSON.stringify({
         fileName,
         fileType,
-        fileUrl: "/mock-file.pdf",
-      }),
+        fileUrl: "/mock-file.pdf"
+      })
     });
 
     if (!response.ok) {
@@ -42,6 +47,7 @@ export function FileUploadSection() {
     setFileName("");
     setSuccess(true);
     setLoading(false);
+    onUploadSuccess();
   };
 
   return (
@@ -71,9 +77,7 @@ export function FileUploadSection() {
         />
 
         {error && <p className="text-sm text-red-600">{error}</p>}
-        {success && (
-          <p className="text-sm text-green-600">File uploaded</p>
-        )}
+        {success && <p className="text-sm text-green-600">File uploaded</p>}
 
         <button
           type="submit"
